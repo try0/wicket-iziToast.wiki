@@ -91,3 +91,20 @@ IziToastSetting.createInitializer(this)
 	.setToastMessageCombiner(combiner)
 	.initialize();
 ```
+
+## Ex. Add the IziToastBehavior to any page by yourself.
+
+```java
+IziToastSetting.createInitializer(this)
+	.setAutoAppendBehavior(false)
+	.initialize();
+```
+
+In your page
+```java
+@Override
+protected void onInitialize() {
+	super.onInitialize();
+ 	add(new IziToastBehavior());
+}
+```
