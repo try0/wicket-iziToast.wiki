@@ -23,3 +23,25 @@ Error toast
 * org.apache.wicket.Session#fatal(Serializable)
 
 
+## Ex. Create toast instance yourself.
+In your page.
+```java
+@Override
+public void renderHead(IHeaderResponse response) {
+	super.renderHead(response);
+	
+	Toast.create(ToastType.WARNING, "message").show(response);
+}
+```
+
+## Ex. Wicket Ajax Component.
+
+```java
+add(new AjaxLink<Void>("btnShowToast") {
+
+	@Override
+	public void onClick(AjaxRequestTarget target) {
+		Toast.info("message").show(target);
+	}
+});
+```
