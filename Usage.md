@@ -78,3 +78,16 @@ IziToastSetting.createInitializer(this)
 	.setGlobalEachLevelOptions(eachLevelOptions)
 	.initialize();
 ```
+
+
+## Ex. Aggregate messages to the same level.
+
+```java
+ToastMessageCombiner combiner = new ToastMessageCombiner();
+combiner.setPrefix("・");
+
+IziToastSetting.createInitializer(this)
+	.setAutoAppendBehavior(true)
+	.setToastMessageCombiner(combiner)
+	.initialize();
+```
